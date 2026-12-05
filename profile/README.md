@@ -9,6 +9,38 @@ the motto is:
 
 Considering these impressions, **"Single-Use Vault"** may be the best choice if the emphasis is on strong security and the idea of each message being as secure as valuables in a bank vault. However, if the company wants to stress the temporary and disposable nature of the service more, **"Disposable Safe"** might be a better fit. **"One-Time Safe"** strikes a balance between the two and might be chosen if a compromise between security and disposability is desired. 
 
+## Lockerless in the Heyasa ecosystem
+
+Lockerless is the one place where Heyasa projects **fetch, store and share secrets**:
+LLM provider API keys for [oqllm](https://github.com/oqllm), device and service
+credentials shared across the [tellmesh](https://github.com/tellmesh) mesh, and
+passwords people send each other once. Other projects lease a secret from here
+instead of keeping their own vault.
+
+| Repository | Role |
+| --- | --- |
+| [credential-vault](https://github.com/lockerless/credential-vault) | Core: `wellmanifest.secrets/envelope/v1` AES-256-GCM envelope and origin-bound `credential-lease.v1`, in JavaScript, Python and PHP |
+| [lockerless-com](https://github.com/lockerless/lockerless-com) | lockerless.com: hosted vault, one-time share links, service tokens, REST, A2A agent |
+| [lockerless-py](https://github.com/lockerless/lockerless-py) | `lockerless` CLI shell, MCP server, A2A client and URI Bus handlers (`proc://lockerless/*`) |
+| [getv](https://github.com/lockerless/getv) | Environment and profile secret manager |
+| [twinerd-browser-vault](https://github.com/lockerless/twinerd-browser-vault) | Browser credential vault |
+| [llm-account-inventory](https://github.com/lockerless/llm-account-inventory), [llm-account-tool](https://github.com/lockerless/llm-account-tool) | Discovery and inventory of LLM accounts and keys |
+| [clonerd-accounts](https://github.com/lockerless/clonerd-accounts) | Account credentials for clonerd workspaces |
+| [tellmesh-passwords](https://github.com/lockerless/tellmesh-passwords) | Mesh password sharing for tellmesh |
+
+**Sign-in** comes from [personauth.com](https://github.com/personauth) (OAuth 2.1 + PKCE for
+the web, RFC 8628 device login for the CLI and agents). **One contract** drives every
+interface, following [wellmanifest/nl-api-llm](https://github.com/wellmanifest/nl-api-llm)
+and [wellmanifest/nl-dsl-llm](https://github.com/wellmanifest/nl-dsl-llm): the website,
+REST, CLI, MCP, A2A and the URI Bus all call the same operations.
+
+```
+oqllm ─┐                    ┌─ REST /api/v1, /internal/vault/{id}/lease
+tellmesh ─┼─ lease a key ──> lockerless.com ─┼─ MCP tools, A2A agent, proc://lockerless/*
+agents ─┘                    └─ credential-vault core (envelope + lease)
+                 sign-in: personauth.com
+```
+
 ## LockerLess?
 
 LockerLess is a user-friendly SaaS platform offering secure, encrypted communication and file exchange, with end-to-end encryption to ensure that messages and attachments can only be accessed by intended recipients. Users can conveniently encrypt their content on any device via a web interface or mobile app, share it through a secure link, and recipients can securely decrypt the message and files in the LockerLess securebox using a decryption key or password.
