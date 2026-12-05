@@ -20,8 +20,8 @@ instead of keeping their own vault.
 | Repository | Role |
 | --- | --- |
 | [credential-vault](https://github.com/lockerless/credential-vault) | Core: `wellmanifest.secrets/envelope/v1` AES-256-GCM envelope and origin-bound `credential-lease.v1`, in JavaScript, Python and PHP |
-| [lockerless-com](https://github.com/lockerless/lockerless-com) | lockerless.com: hosted vault, one-time share links, service tokens, REST, A2A agent |
-| [lockerless-py](https://github.com/lockerless/lockerless-py) | `lockerless` CLI shell, MCP server, A2A client and URI Bus handlers (`proc://lockerless/*`) |
+| [lockerless-com](https://github.com/lockerless/lockerless-com) | lockerless.com: hosted vault, one-time share links, service tokens, REST, A2A agent; the `lockerless` command (`packages/cli`: CLI, MCP stdio, login, `lockerless import`, the one door for existing credentials) |
+| [lockerless-py](https://github.com/lockerless/lockerless-py) | Python library: contract client, A2A client, URI Bus handlers (`proc://lockerless/*`, used by urtlog) and `lockerless-scan`, which turns keys found on a machine into records: `lockerless-scan \| lockerless import --file -` |
 | [getv](https://github.com/lockerless/getv) | Environment and profile secret manager |
 | [twinerd-browser-vault](https://github.com/lockerless/twinerd-browser-vault) | Browser credential vault |
 | [llm-account-inventory](https://github.com/lockerless/llm-account-inventory), [llm-account-tool](https://github.com/lockerless/llm-account-tool) | Discovery and inventory of LLM accounts and keys |
